@@ -24,7 +24,7 @@ public:
         this->setOutlineColor(sf::Color::Black);
         aktualizujKolor();
     }
-
+ 
     void trafienie()
     {
         if (m_jestZniszczony == true)
@@ -60,5 +60,9 @@ public:
         {
             target.draw(*this);
         }
+    }
+
+    int getHP() const {
+        return m_punktyZycia;
     }
 };
