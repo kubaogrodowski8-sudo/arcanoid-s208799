@@ -43,6 +43,14 @@ public:
 
         shape.setPosition({x, y});
     }
+    
+
+    void setPosition(sf::Vector2f pos) {
+        x = pos.x;
+        y = pos.y;
+        shape.setPosition({x, y});
+    }
+
 
     void draw(sf::RenderTarget& target) {
         target.draw(shape);
