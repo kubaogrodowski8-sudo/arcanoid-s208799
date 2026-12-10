@@ -35,7 +35,7 @@ public:
     void bounceX() { vx = -vx; }
     void bounceY() { vy = -vy; }
 
-    void collideWalls(float width, float height) {
+    void collideWalls(float width, float height, bool bounceBottom = false) {
         if (x - radius <= 0) {
             x = radius;
             bounceX();
@@ -46,6 +46,10 @@ public:
         }
         if (y - radius <= 0) {
             y = radius;
+            bounceY();
+        }
+        if (bounceBottom && y + radius >= height) {
+            y = height - radius;
             bounceY();
         }
         shape.setPosition({x, y});
@@ -100,6 +104,14 @@ public:
             return true;
         }
         return false;
+    }
+
+    void reset(float x0, float y0, float vx0, float vy0) {
+        x = x0;
+        y = y0;
+        vx = vx0;
+        vy = vy0;
+        shape.setPosition({x, y});
     }
 
     void draw(sf::RenderTarget& target) {
